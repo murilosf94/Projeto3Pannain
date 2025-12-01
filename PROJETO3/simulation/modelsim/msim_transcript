@@ -1,0 +1,239 @@
+# Reading pref.tcl
+# do pipeline-processor_run_msim_rtl_vhdl.do
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 2020.1 Lib Mapping Utility 2020.02 Feb 28 2020
+# vmap work rtl_work 
+# Copying C:/intelFPGA_lite/20.1/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# 
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FullPackage.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:58 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FullPackage.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling package FullPackage
+# End time: 19:04:58 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ClockDivider.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ClockDivider.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ClockDivider
+# -- Compiling architecture Behavior of ClockDivider
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/SevenSegDecoder.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/SevenSegDecoder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity SevenSegDecoder
+# -- Compiling architecture Behavior of SevenSegDecoder
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity FPGA_Interface
+# -- Compiling architecture Structure of FPGA_Interface
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package FullPackage
+# -- Compiling entity ALU
+# -- Compiling architecture LogicFunction of ALU
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALUControl.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALUControl.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package FullPackage
+# -- Compiling entity ALUControl
+# -- Compiling architecture Behavior of ALUControl
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIFID.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIFID.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package FullPackage
+# -- Compiling entity RegIFID
+# -- Compiling architecture Behavior of RegIFID
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIDEX.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIDEX.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package FullPackage
+# -- Compiling entity RegIDEX
+# -- Compiling architecture Behavior of RegIDEX
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegEXMEM.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegEXMEM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package FullPackage
+# -- Compiling entity RegEXMEM
+# -- Compiling architecture Behavior of RegEXMEM
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegMEMWB.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegMEMWB.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package FullPackage
+# -- Compiling entity RegMEMWB
+# -- Compiling architecture Behavior of RegMEMWB
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ControlUnity.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ControlUnity.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package FullPackage
+# -- Compiling entity ControlUnity
+# -- Compiling architecture LogicFunction of ControlUnity
+# End time: 19:04:59 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/Registers.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:04:59 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/Registers.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package FullPackage
+# -- Compiling entity Registers
+# -- Compiling architecture Behavior of Registers
+# End time: 19:05:00 on Dec 01,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/InstructionMemory.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:05:00 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/InstructionMemory.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package FullPackage
+# -- Compiling entity InstructionMemory
+# -- Compiling architecture Behavior of InstructionMemory
+# End time: 19:05:00 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PC.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:05:00 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PC.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package FullPackage
+# -- Compiling entity PC
+# -- Compiling architecture Behavior of PC
+# End time: 19:05:00 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:05:00 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package FullPackage
+# -- Compiling entity DataMemory
+# -- Compiling architecture Behavior of DataMemory
+# End time: 19:05:00 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ForwardUnity.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:05:00 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ForwardUnity.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package FullPackage
+# -- Compiling entity ForwardUnity
+# -- Compiling architecture Behavior of ForwardUnity
+# End time: 19:05:00 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:05:00 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package FullPackage
+# -- Compiling entity MUX2_1
+# -- Compiling architecture LogicFunction of MUX2_1
+# End time: 19:05:00 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd}
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 19:05:00 on Dec 01,2025
+# vcom -reportprogress 300 -2008 -work work C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package FullPackage
+# -- Compiling entity MUX4_1
+# -- Compiling architecture LogicFunction of MUX4_1
+# ** Error (suppressible): C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd(24): (vcom-1339) Case statement choices cover only 4 out of 81 cases.
+# ** Note: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd(36): VHDL Compiler exiting
+# End time: 19:05:00 on Dec 01,2025, Elapsed time: 0:00:00
+# Errors: 1, Warnings: 0
+# ** Error: C:/intelFPGA_lite/20.1/modelsim_ase/win32aloem/vcom failed.
+# Error in macro ./pipeline-processor_run_msim_rtl_vhdl.do line 25
+# C:/intelFPGA_lite/20.1/modelsim_ase/win32aloem/vcom failed.
+#     while executing
+# "vcom -2008 -work work {C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd}"

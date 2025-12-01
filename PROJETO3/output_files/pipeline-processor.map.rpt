@@ -1,0 +1,852 @@
+Analysis & Synthesis report for pipeline-processor
+Mon Dec 01 18:54:35 2025
+Quartus Prime Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. Removed Registers Triggering Further Register Optimizations
+ 10. General Register Statistics
+ 11. Inverted Register Statistics
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Parameter Settings for Inferred Entity Instance: PipelineProcessor:U_Processor|ALU:processor_ALU|lpm_add_sub:Add0
+ 14. Port Connectivity Checks: "PipelineProcessor:U_Processor|RegMEMWB:processor_regMEMWB"
+ 15. Port Connectivity Checks: "PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM"
+ 16. Port Connectivity Checks: "PipelineProcessor:U_Processor|MUX4_1:processor_mux_to_B_forward"
+ 17. Port Connectivity Checks: "PipelineProcessor:U_Processor|MUX4_1:processor_mux_to_A"
+ 18. Port Connectivity Checks: "PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX"
+ 19. Port Connectivity Checks: "PipelineProcessor:U_Processor"
+ 20. Post-Synthesis Netlist Statistics for Top Partition
+ 21. Elapsed Time Per Partition
+ 22. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Dec 01 18:54:35 2025       ;
+; Quartus Prime Version              ; 20.1.0 Build 711 06/05/2020 SJ Lite Edition ;
+; Revision Name                      ; pipeline-processor                          ;
+; Top-level Entity Name              ; FPGA_Interface                              ;
+; Family                             ; Cyclone IV E                                ;
+; Total logic elements               ; 7,593                                       ;
+;     Total combinational functions  ; 3,415                                       ;
+;     Dedicated logic registers      ; 4,341                                       ;
+; Total registers                    ; 4341                                        ;
+; Total pins                         ; 48                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 0                                           ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; EP4CE115F29C7      ;                    ;
+; Top-level entity name                                            ; FPGA_Interface     ; pipeline-processor ;
+; Family name                                                      ; Cyclone IV E       ; Cyclone V          ;
+; VHDL Show LMF Mapping Messages                                   ; Off                ;                    ;
+; VHDL Version                                                     ; VHDL_2008          ; VHDL_1993          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 6           ;
+;                            ;             ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 6           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.2%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
+;     Processor 5            ;   0.1%      ;
+;     Processor 6            ;   0.1%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                   ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                               ; Library ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------------------------------+---------+
+; ALU.vhd                          ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd                 ;         ;
+; ALUControl.vhd                   ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALUControl.vhd          ;         ;
+; RegIFID.vhd                      ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIFID.vhd             ;         ;
+; RegIDEX.vhd                      ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIDEX.vhd             ;         ;
+; RegEXMEM.vhd                     ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegEXMEM.vhd            ;         ;
+; RegMEMWB.vhd                     ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegMEMWB.vhd            ;         ;
+; ControlUnity.vhd                 ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ControlUnity.vhd        ;         ;
+; Registers.vhd                    ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/Registers.vhd           ;         ;
+; InstructionMemory.vhd            ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/InstructionMemory.vhd   ;         ;
+; PC.vhd                           ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PC.vhd                  ;         ;
+; DataMemory.vhd                   ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd          ;         ;
+; ForwardUnity.vhd                 ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ForwardUnity.vhd        ;         ;
+; MUX2_1.vhd                       ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1.vhd              ;         ;
+; MUX4_1.vhd                       ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd              ;         ;
+; HazardDetectionUnit.vhd          ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/HazardDetectionUnit.vhd ;         ;
+; PipelineProcessor.vhd            ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd   ;         ;
+; FullPackage.vhd                  ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FullPackage.vhd         ;         ;
+; MUX2_1_4_regs.vhd                ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1_4_regs.vhd       ;         ;
+; ClockDivider.vhd                 ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ClockDivider.vhd        ;         ;
+; SevenSegDecoder.vhd              ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/SevenSegDecoder.vhd     ;         ;
+; FPGA_Interface.vhd               ; yes             ; User VHDL File               ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd      ;         ;
+; lpm_add_sub.tdf                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_add_sub.tdf                                     ;         ;
+; addcore.inc                      ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/addcore.inc                                         ;         ;
+; look_add.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/look_add.inc                                        ;         ;
+; bypassff.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/bypassff.inc                                        ;         ;
+; altshift.inc                     ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/altshift.inc                                        ;         ;
+; alt_stratix_add_sub.inc          ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/alt_stratix_add_sub.inc                             ;         ;
+; aglobal201.inc                   ; yes             ; Megafunction                 ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/aglobal201.inc                                      ;         ;
+; db/add_sub_rvi.tdf               ; yes             ; Auto-Generated Megafunction  ; C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/db/add_sub_rvi.tdf      ;         ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                     ;
++---------------------------------------------+-----------------------------------+
+; Resource                                    ; Usage                             ;
++---------------------------------------------+-----------------------------------+
+; Estimated Total logic elements              ; 7,593                             ;
+;                                             ;                                   ;
+; Total combinational functions               ; 3415                              ;
+; Logic element usage by number of LUT inputs ;                                   ;
+;     -- 4 input functions                    ; 2952                              ;
+;     -- 3 input functions                    ; 379                               ;
+;     -- <=2 input functions                  ; 84                                ;
+;                                             ;                                   ;
+; Logic elements by mode                      ;                                   ;
+;     -- normal mode                          ; 3347                              ;
+;     -- arithmetic mode                      ; 68                                ;
+;                                             ;                                   ;
+; Total registers                             ; 4341                              ;
+;     -- Dedicated logic registers            ; 4341                              ;
+;     -- I/O registers                        ; 0                                 ;
+;                                             ;                                   ;
+; I/O pins                                    ; 48                                ;
+;                                             ;                                   ;
+; Embedded Multiplier 9-bit elements          ; 0                                 ;
+;                                             ;                                   ;
+; Maximum fan-out node                        ; ClockDivider:U_ClockDiv|clk_state ;
+; Maximum fan-out                             ; 4316                              ;
+; Total fan-out                               ; 26289                             ;
+; Average fan-out                             ; 3.35                              ;
++---------------------------------------------+-----------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                 ;
++-------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node                            ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                         ; Entity Name         ; Library Name ;
++-------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; |FPGA_Interface                                       ; 3415 (0)            ; 4341 (0)                  ; 0           ; 0            ; 0       ; 0         ; 48   ; 0            ; |FPGA_Interface                                                                                             ; FPGA_Interface      ; work         ;
+;    |ClockDivider:U_ClockDiv|                          ; 47 (47)             ; 26 (26)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|ClockDivider:U_ClockDiv                                                                     ; ClockDivider        ; work         ;
+;    |PipelineProcessor:U_Processor|                    ; 3326 (29)           ; 4315 (0)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor                                                               ; PipelineProcessor   ; work         ;
+;       |ALU:processor_ALU|                             ; 39 (23)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|ALU:processor_ALU                                             ; ALU                 ; work         ;
+;          |lpm_add_sub:Add0|                           ; 16 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|ALU:processor_ALU|lpm_add_sub:Add0                            ; lpm_add_sub         ; work         ;
+;             |add_sub_rvi:auto_generated|              ; 16 (16)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|ALU:processor_ALU|lpm_add_sub:Add0|add_sub_rvi:auto_generated ; add_sub_rvi         ; work         ;
+;       |ControlUnity:processor_controlUnity|           ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|ControlUnity:processor_controlUnity                           ; ControlUnity        ; work         ;
+;       |DataMemory:processor_dataMemory|               ; 3008 (3008)         ; 4096 (4096)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|DataMemory:processor_dataMemory                               ; DataMemory          ; work         ;
+;       |ForwardUnity:processor_forwardUnity|           ; 6 (6)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|ForwardUnity:processor_forwardUnity                           ; ForwardUnity        ; work         ;
+;       |HazardDetectionUnit:processor_HazardUnit|      ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|HazardDetectionUnit:processor_HazardUnit                      ; HazardDetectionUnit ; work         ;
+;       |InstructionMemory:processor_InstructionMemory| ; 8 (8)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|InstructionMemory:processor_InstructionMemory                 ; InstructionMemory   ; work         ;
+;       |MUX2_1:processor_mux_ALUSrc|                   ; 17 (17)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|MUX2_1:processor_mux_ALUSrc                                   ; MUX2_1              ; work         ;
+;       |MUX2_1:processor_mux_WB|                       ; 16 (16)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|MUX2_1:processor_mux_WB                                       ; MUX2_1              ; work         ;
+;       |MUX2_1_4_regs:processor_mux_to_reg_dst|        ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|MUX2_1_4_regs:processor_mux_to_reg_dst                        ; MUX2_1_4_regs       ; work         ;
+;       |MUX4_1:processor_mux_to_A|                     ; 32 (32)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|MUX4_1:processor_mux_to_A                                     ; MUX4_1              ; work         ;
+;       |MUX4_1:processor_mux_to_B_forward|             ; 33 (33)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|MUX4_1:processor_mux_to_B_forward                             ; MUX4_1              ; work         ;
+;       |PC:processor_pc|                               ; 0 (0)               ; 8 (8)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|PC:processor_pc                                               ; PC                  ; work         ;
+;       |RegEXMEM:processor_regEXMEM|                   ; 25 (25)             ; 47 (47)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM                                   ; RegEXMEM            ; work         ;
+;       |RegIDEX:processor_regIDEX|                     ; 0 (0)               ; 49 (49)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX                                     ; RegIDEX             ; work         ;
+;       |RegIFID:processor_regIFID|                     ; 2 (2)               ; 15 (15)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|RegIFID:processor_regIFID                                     ; RegIFID             ; work         ;
+;       |RegMEMWB:processor_regMEMWB|                   ; 0 (0)               ; 36 (36)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|RegMEMWB:processor_regMEMWB                                   ; RegMEMWB            ; work         ;
+;       |Registers:processor_registers|                 ; 104 (104)           ; 64 (64)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|PipelineProcessor:U_Processor|Registers:processor_registers                                 ; Registers           ; work         ;
+;    |SevenSegDecoder:Dec_HEX0|                         ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|SevenSegDecoder:Dec_HEX0                                                                    ; SevenSegDecoder     ; work         ;
+;    |SevenSegDecoder:Dec_HEX1|                         ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|SevenSegDecoder:Dec_HEX1                                                                    ; SevenSegDecoder     ; work         ;
+;    |SevenSegDecoder:Dec_HEX2|                         ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|SevenSegDecoder:Dec_HEX2                                                                    ; SevenSegDecoder     ; work         ;
+;    |SevenSegDecoder:Dec_HEX3|                         ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|SevenSegDecoder:Dec_HEX3                                                                    ; SevenSegDecoder     ; work         ;
+;    |SevenSegDecoder:Dec_HEX6|                         ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|SevenSegDecoder:Dec_HEX6                                                                    ; SevenSegDecoder     ; work         ;
+;    |SevenSegDecoder:Dec_HEX7|                         ; 7 (7)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FPGA_Interface|SevenSegDecoder:Dec_HEX7                                                                    ; SevenSegDecoder     ; work         ;
++-------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                                                               ;
++---------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------+
+; Register name                                                                         ; Reason for Removal                                                                       ;
++---------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------+
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[0,2..4,7,8,11] ; Stuck at GND due to stuck port data_in                                                   ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[0,2..15]         ; Stuck at GND due to stuck port data_in                                                   ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst12_9[2]                ; Stuck at GND due to stuck port data_in                                                   ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst8_5[2,3]               ; Stuck at GND due to stuck port data_in                                                   ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst4_1[1..3]              ; Stuck at GND due to stuck port data_in                                                   ;
+; PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM|MEM_RegDst_Result[2,3]      ; Stuck at GND due to stuck port data_in                                                   ;
+; PipelineProcessor:U_Processor|RegMEMWB:processor_regMEMWB|WB_RegDst_Result[2,3]       ; Stuck at GND due to stuck port data_in                                                   ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst4_1[0]                 ; Merged with PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[1]      ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][10]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][4]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][12]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][4]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][14]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][6]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][0]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][10]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][2]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][8]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][4]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][12]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][6]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][10]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][8]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][12]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][10]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][12]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][14]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][12]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][14]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][0]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][14]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][2]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][0]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][4]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][14]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][6]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][2]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][8]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][0]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][10]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][4]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][12]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][6]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][14]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][6]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][0]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][2]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][2]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][8]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][4]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][0]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][6]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][10]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][8]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][4]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][10]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][12]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][12]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][2]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][14]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][14]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][0]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][6]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][2]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][0]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][4]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][2]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][6]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][2]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][8]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][8]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][10]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][12]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][8]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][14]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][6]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][0]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][10]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][2]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][8]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][4]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][4]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][6]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][10]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][8]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][12]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][10]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][12]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][12]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][14]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][14]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][1]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][5]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][13]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][13]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][13]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][13]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][13]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][13]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][13]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][13]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][13]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][13]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][13]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][13]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][5]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][5]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][5]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][5]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][5]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][5]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][5]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][5]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][5]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][5]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][1]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][1]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][9]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][9]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][1]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][9]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][1]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][9]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][1]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][9]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][1]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][1]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][9]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][9]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][1]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][1]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][9]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][9]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][1]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][9]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][9]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][9]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][15]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][15]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][3]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][7]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][7]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][3]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][11]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][11]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][15]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][7]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][3]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][11]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][7]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][11]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][15]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[8][11]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][15]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][3]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][15]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][7]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][3]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][11]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][15]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[7][15]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][7]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][3]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][3]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][7]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][11]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][11]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][7]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[6][15]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[11][15]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][3]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][7]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][7]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][3]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][11]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][3]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[5][15]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][7]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][3]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][11]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][7]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][11]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][11]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[4][15]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[13][14]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][0]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][6]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][2]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][0]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][4]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][10]               ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][6]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[12][2]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[9][8]                 ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[14][8]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][5]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][1]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][3]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][4]                ; Merged with PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][1]       ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[5]             ; Merged with PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[14]   ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_MemToReg                   ; Merged with PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_MemRead           ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst12_9[0]                ; Merged with PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[1]      ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst8_5[1]                 ; Merged with PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[1]      ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[12]            ; Merged with PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[10]   ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[6,9]           ; Merged with PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[1]    ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst12_9[3]                ; Merged with PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst12_9[1]       ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_RegDst                     ; Merged with PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_AluOp[1]          ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_Branch                     ; Merged with PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_AluOp[0]          ;
+; PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM|MEM_MemToReg                ; Merged with PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM|MEM_MemRead        ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0]                ; Stuck at GND due to stuck port data_in                                                   ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][1]                ; Stuck at VCC due to stuck port data_in                                                   ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[13,15]         ; Lost fanout                                                                              ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[13]~3          ; Merged with PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[15]~0 ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[13]~5          ; Merged with PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[15]~2 ;
+; PipelineProcessor:U_Processor|PC:processor_pc|Address_out[8..15]                      ; Lost fanout                                                                              ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_pc_add_1[8..15]            ; Lost fanout                                                                              ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_pc_add_1[8..15]            ; Lost fanout                                                                              ;
+; Total Number of Removed Registers = 264                                               ;                                                                                          ;
++---------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                                                                 ;
++-------------------------------------------------------------------------------+---------------------------+---------------------------------------------------------------------------------+
+; Register name                                                                 ; Reason for Removal        ; Registers Removed due to This Register                                          ;
++-------------------------------------------------------------------------------+---------------------------+---------------------------------------------------------------------------------+
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[4]     ; Stuck at GND              ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[15],       ;
+;                                                                               ; due to stuck port data_in ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[14],       ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[13],       ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[12],       ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[11],       ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[10],       ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[9],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[8],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[7],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[6],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[5],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[4],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst4_1[3],          ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_pc_add_1[15],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_pc_add_1[14],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_pc_add_1[13],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_pc_add_1[12],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_pc_add_1[11],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_pc_add_1[10],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_pc_add_1[9],         ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_pc_add_1[8],         ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_pc_add_1[12],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_pc_add_1[11],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_pc_add_1[10],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_pc_add_1[9],         ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_pc_add_1[8]          ;
+; PipelineProcessor:U_Processor|PC:processor_pc|Address_out[15]                 ; Lost Fanouts              ; PipelineProcessor:U_Processor|PC:processor_pc|Address_out[14],                  ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|PC:processor_pc|Address_out[13],                  ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|PC:processor_pc|Address_out[12],                  ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|PC:processor_pc|Address_out[11],                  ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|PC:processor_pc|Address_out[10],                  ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|PC:processor_pc|Address_out[9],                   ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|PC:processor_pc|Address_out[8],                   ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_pc_add_1[15],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_pc_add_1[14],        ;
+;                                                                               ;                           ; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_pc_add_1[13]         ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[3]     ; Stuck at GND              ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[3],        ;
+;                                                                               ; due to stuck port data_in ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst4_1[2]           ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[2]     ; Stuck at GND              ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[2],        ;
+;                                                                               ; due to stuck port data_in ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst4_1[1]           ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst8_5[3]         ; Stuck at GND              ; PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM|MEM_RegDst_Result[3], ;
+;                                                                               ; due to stuck port data_in ; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[15]      ;
+; PipelineProcessor:U_Processor|RegMEMWB:processor_regMEMWB|WB_RegDst_Result[3] ; Stuck at GND              ; PipelineProcessor:U_Processor|Registers:processor_registers|reg[15][0],         ;
+;                                                                               ; due to stuck port data_in ; PipelineProcessor:U_Processor|Registers:processor_registers|reg[10][1]          ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[11]    ; Stuck at GND              ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst12_9[2]          ;
+;                                                                               ; due to stuck port data_in ;                                                                                 ;
+; PipelineProcessor:U_Processor|RegIFID:processor_regIFID|ID_instruction[0]     ; Stuck at GND              ; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_extension[0]         ;
+;                                                                               ; due to stuck port data_in ;                                                                                 ;
+; PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_inst8_5[2]         ; Stuck at GND              ; PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM|MEM_RegDst_Result[2]  ;
+;                                                                               ; due to stuck port data_in ;                                                                                 ;
++-------------------------------------------------------------------------------+---------------------------+---------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 4341  ;
+; Number of registers using Synchronous Clear  ; 45    ;
+; Number of registers using Synchronous Load   ; 3     ;
+; Number of registers using Asynchronous Clear ; 178   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 4183  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------+
+; Inverted Register Statistics                                                    ;
++-----------------------------------------------------------------------+---------+
+; Inverted Register                                                     ; Fan out ;
++-----------------------------------------------------------------------+---------+
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[2][0] ; 2       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[3][0] ; 2       ;
+; PipelineProcessor:U_Processor|Registers:processor_registers|reg[2][1] ; 2       ;
+; Total number of inverted registers = 3                                ;         ;
++-----------------------------------------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------------+
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; Yes        ; |FPGA_Interface|PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_read_data_2[11]   ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; Yes        ; |FPGA_Interface|PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX|EX_read_data_1[12]   ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; Yes        ; |FPGA_Interface|PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM|MEM_ALU_result[13] ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; Yes        ; |FPGA_Interface|PipelineProcessor:U_Processor|PC:processor_pc|Address_out[3]                 ;
+; 3:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; Yes        ; |FPGA_Interface|PipelineProcessor:U_Processor|PC:processor_pc|Address_out[1]                 ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |FPGA_Interface|PipelineProcessor:U_Processor|MUX4_1:processor_mux_to_A|Mux3                 ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |FPGA_Interface|PipelineProcessor:U_Processor|MUX4_1:processor_mux_to_B_forward|Mux0         ;
+; 16:1               ; 16 bits   ; 160 LEs       ; 80 LEs               ; 80 LEs                 ; No         ; |FPGA_Interface|PipelineProcessor:U_Processor|Registers:processor_registers|Mux34            ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: PipelineProcessor:U_Processor|ALU:processor_ALU|lpm_add_sub:Add0 ;
++------------------------+--------------+---------------------------------------------------------------------------+
+; Parameter Name         ; Value        ; Type                                                                      ;
++------------------------+--------------+---------------------------------------------------------------------------+
+; LPM_WIDTH              ; 16           ; Untyped                                                                   ;
+; LPM_REPRESENTATION     ; UNSIGNED     ; Untyped                                                                   ;
+; LPM_DIRECTION          ; DEFAULT      ; Untyped                                                                   ;
+; ONE_INPUT_IS_CONSTANT  ; NO           ; Untyped                                                                   ;
+; LPM_PIPELINE           ; 0            ; Untyped                                                                   ;
+; MAXIMIZE_SPEED         ; 5            ; Untyped                                                                   ;
+; REGISTERED_AT_END      ; 0            ; Untyped                                                                   ;
+; OPTIMIZE_FOR_SPEED     ; 5            ; Untyped                                                                   ;
+; USE_CS_BUFFERS         ; 1            ; Untyped                                                                   ;
+; CARRY_CHAIN            ; MANUAL       ; Untyped                                                                   ;
+; CARRY_CHAIN_LENGTH     ; 48           ; CARRY_CHAIN_LENGTH                                                        ;
+; DEVICE_FAMILY          ; Cyclone IV E ; Untyped                                                                   ;
+; USE_WYS                ; OFF          ; Untyped                                                                   ;
+; STYLE                  ; FAST         ; Untyped                                                                   ;
+; CBXI_PARAMETER         ; add_sub_rvi  ; Untyped                                                                   ;
+; AUTO_CARRY_CHAINS      ; ON           ; AUTO_CARRY                                                                ;
+; IGNORE_CARRY_BUFFERS   ; OFF          ; IGNORE_CARRY                                                              ;
+; AUTO_CASCADE_CHAINS    ; ON           ; AUTO_CASCADE                                                              ;
+; IGNORE_CASCADE_BUFFERS ; OFF          ; IGNORE_CASCADE                                                            ;
++------------------------+--------------+---------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "PipelineProcessor:U_Processor|RegMEMWB:processor_regMEMWB" ;
++--------+-------+----------+-----------------------------------------------------------+
+; Port   ; Type  ; Severity ; Details                                                   ;
++--------+-------+----------+-----------------------------------------------------------+
+; enable ; Input ; Info     ; Stuck at VCC                                              ;
++--------+-------+----------+-----------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM" ;
++--------+-------+----------+-----------------------------------------------------------+
+; Port   ; Type  ; Severity ; Details                                                   ;
++--------+-------+----------+-----------------------------------------------------------+
+; enable ; Input ; Info     ; Stuck at VCC                                              ;
++--------+-------+----------+-----------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "PipelineProcessor:U_Processor|MUX4_1:processor_mux_to_B_forward" ;
++---------+-------+----------+----------------------------------------------------------------+
+; Port    ; Type  ; Severity ; Details                                                        ;
++---------+-------+----------+----------------------------------------------------------------+
+; input_3 ; Input ; Info     ; Stuck at GND                                                   ;
++---------+-------+----------+----------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "PipelineProcessor:U_Processor|MUX4_1:processor_mux_to_A" ;
++---------+-------+----------+--------------------------------------------------------+
+; Port    ; Type  ; Severity ; Details                                                ;
++---------+-------+----------+--------------------------------------------------------+
+; input_3 ; Input ; Info     ; Stuck at GND                                           ;
++---------+-------+----------+--------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX"                               ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; enable  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; ex_jump ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "PipelineProcessor:U_Processor"                                                                 ;
++-----------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port            ; Type   ; Severity ; Details                                                                             ;
++-----------------+--------+----------+-------------------------------------------------------------------------------------+
+; debug_pc[15..8] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 48                          ;
+; cycloneiii_ff         ; 4341                        ;
+;     CLR               ; 110                         ;
+;     CLR SCLR          ; 45                          ;
+;     CLR SLD           ; 3                           ;
+;     ENA               ; 4163                        ;
+;     ENA CLR           ; 20                          ;
+; cycloneiii_lcell_comb ; 3421                        ;
+;     arith             ; 68                          ;
+;         2 data inputs ; 37                          ;
+;         3 data inputs ; 31                          ;
+;     normal            ; 3353                        ;
+;         1 data inputs ; 13                          ;
+;         2 data inputs ; 40                          ;
+;         3 data inputs ; 348                         ;
+;         4 data inputs ; 2952                        ;
+;                       ;                             ;
+; Max LUT depth         ; 9.50                        ;
+; Average LUT depth     ; 5.95                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:05     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+    Info: Processing started: Mon Dec 01 18:54:23 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off pipeline-processor -c pipeline-processor
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
+Info (12021): Found 2 design units, including 1 entities, in source file alu.vhd
+    Info (12022): Found design unit 1: ALU-LogicFunction File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd Line: 16
+    Info (12023): Found entity 1: ALU File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file alucontrol.vhd
+    Info (12022): Found design unit 1: ALUControl-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALUControl.vhd Line: 14
+    Info (12023): Found entity 1: ALUControl File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALUControl.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file regifid.vhd
+    Info (12022): Found design unit 1: RegIFID-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIFID.vhd Line: 15
+    Info (12023): Found entity 1: RegIFID File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIFID.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file regidex.vhd
+    Info (12022): Found design unit 1: RegIDEX-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIDEX.vhd Line: 61
+    Info (12023): Found entity 1: RegIDEX File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIDEX.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file regexmem.vhd
+    Info (12022): Found design unit 1: RegEXMEM-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegEXMEM.vhd Line: 47
+    Info (12023): Found entity 1: RegEXMEM File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegEXMEM.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file regmemwb.vhd
+    Info (12022): Found design unit 1: RegMEMWB-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegMEMWB.vhd Line: 30
+    Info (12023): Found entity 1: RegMEMWB File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegMEMWB.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file controlunity.vhd
+    Info (12022): Found design unit 1: ControlUnity-LogicFunction File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ControlUnity.vhd Line: 29
+    Info (12023): Found entity 1: ControlUnity File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ControlUnity.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file registers.vhd
+    Info (12022): Found design unit 1: Registers-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/Registers.vhd Line: 26
+    Info (12023): Found entity 1: Registers File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/Registers.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file instructionmemory.vhd
+    Info (12022): Found design unit 1: InstructionMemory-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/InstructionMemory.vhd Line: 13
+    Info (12023): Found entity 1: InstructionMemory File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/InstructionMemory.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file pc.vhd
+    Info (12022): Found design unit 1: PC-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PC.vhd Line: 14
+    Info (12023): Found entity 1: PC File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PC.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file datamemory.vhd
+    Info (12022): Found design unit 1: DataMemory-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd Line: 18
+    Info (12023): Found entity 1: DataMemory File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file forwardunity.vhd
+    Info (12022): Found design unit 1: ForwardUnity-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ForwardUnity.vhd Line: 22
+    Info (12023): Found entity 1: ForwardUnity File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ForwardUnity.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file mux2_1.vhd
+    Info (12022): Found design unit 1: MUX2_1-LogicFunction File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1.vhd Line: 16
+    Info (12023): Found entity 1: MUX2_1 File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file mux4_1.vhd
+    Info (12022): Found design unit 1: MUX4_1-LogicFunction File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd Line: 18
+    Info (12023): Found entity 1: MUX4_1 File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file hazarddetectionunit.vhd
+    Info (12022): Found design unit 1: HazardDetectionUnit-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/HazardDetectionUnit.vhd Line: 23
+    Info (12023): Found entity 1: HazardDetectionUnit File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/HazardDetectionUnit.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file pipelineprocessor.vhd
+    Info (12022): Found design unit 1: PipelineProcessor-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 17
+    Info (12023): Found entity 1: PipelineProcessor File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 6
+Info (12021): Found 1 design units, including 0 entities, in source file fullpackage.vhd
+    Info (12022): Found design unit 1: FullPackage File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FullPackage.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file mux2_1_4_regs.vhd
+    Info (12022): Found design unit 1: MUX2_1_4_regs-LogicFunction File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1_4_regs.vhd Line: 16
+    Info (12023): Found entity 1: MUX2_1_4_regs File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1_4_regs.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file clockdivider.vhd
+    Info (12022): Found design unit 1: ClockDivider-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ClockDivider.vhd Line: 13
+    Info (12023): Found entity 1: ClockDivider File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ClockDivider.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file sevensegdecoder.vhd
+    Info (12022): Found design unit 1: SevenSegDecoder-Behavior File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/SevenSegDecoder.vhd Line: 11
+    Info (12023): Found entity 1: SevenSegDecoder File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/SevenSegDecoder.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file fpga_interface.vhd
+    Info (12022): Found design unit 1: FPGA_Interface-Structure File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd Line: 16
+    Info (12023): Found entity 1: FPGA_Interface File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd Line: 4
+Info (12127): Elaborating entity "FPGA_Interface" for the top level hierarchy
+Info (12128): Elaborating entity "ClockDivider" for hierarchy "ClockDivider:U_ClockDiv" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd Line: 50
+Info (12128): Elaborating entity "PipelineProcessor" for hierarchy "PipelineProcessor:U_Processor" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd Line: 57
+Warning (10036): Verilog HDL or VHDL warning at PipelineProcessor.vhd(111): object "bar_EX_Jump" assigned a value but never read File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 111
+Info (12128): Elaborating entity "MUX2_1" for hierarchy "PipelineProcessor:U_Processor|MUX2_1:processor_mux_to_PC" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 199
+Info (12128): Elaborating entity "PC" for hierarchy "PipelineProcessor:U_Processor|PC:processor_pc" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 208
+Info (12128): Elaborating entity "InstructionMemory" for hierarchy "PipelineProcessor:U_Processor|InstructionMemory:processor_InstructionMemory" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 216
+Info (12128): Elaborating entity "RegIFID" for hierarchy "PipelineProcessor:U_Processor|RegIFID:processor_regIFID" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 226
+Info (12128): Elaborating entity "ControlUnity" for hierarchy "PipelineProcessor:U_Processor|ControlUnity:processor_controlUnity" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 261
+Info (12128): Elaborating entity "Registers" for hierarchy "PipelineProcessor:U_Processor|Registers:processor_registers" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 286
+Info (12128): Elaborating entity "RegIDEX" for hierarchy "PipelineProcessor:U_Processor|RegIDEX:processor_regIDEX" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 304
+Info (12128): Elaborating entity "MUX2_1_4_regs" for hierarchy "PipelineProcessor:U_Processor|MUX2_1_4_regs:processor_mux_to_reg_dst" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 367
+Info (12128): Elaborating entity "ForwardUnity" for hierarchy "PipelineProcessor:U_Processor|ForwardUnity:processor_forwardUnity" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 377
+Info (12128): Elaborating entity "MUX4_1" for hierarchy "PipelineProcessor:U_Processor|MUX4_1:processor_mux_to_A" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 392
+Info (12128): Elaborating entity "ALUControl" for hierarchy "PipelineProcessor:U_Processor|ALUControl:processor_ALUControl" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 420
+Info (12128): Elaborating entity "ALU" for hierarchy "PipelineProcessor:U_Processor|ALU:processor_ALU" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 427
+Info (12128): Elaborating entity "RegEXMEM" for hierarchy "PipelineProcessor:U_Processor|RegEXMEM:processor_regEXMEM" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 439
+Info (12128): Elaborating entity "DataMemory" for hierarchy "PipelineProcessor:U_Processor|DataMemory:processor_dataMemory" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 487
+Info (12128): Elaborating entity "RegMEMWB" for hierarchy "PipelineProcessor:U_Processor|RegMEMWB:processor_regMEMWB" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 498
+Info (12128): Elaborating entity "HazardDetectionUnit" for hierarchy "PipelineProcessor:U_Processor|HazardDetectionUnit:processor_HazardUnit" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PipelineProcessor.vhd Line: 542
+Info (12128): Elaborating entity "SevenSegDecoder" for hierarchy "SevenSegDecoder:Dec_HEX0" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd Line: 66
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276007): RAM logic "PipelineProcessor:U_Processor|DataMemory:processor_dataMemory|ram_memory" is uninferred due to asynchronous read logic File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd Line: 24
+Info (278001): Inferred 1 megafunctions from design logic
+    Info (278002): Inferred adder/subtractor megafunction ("lpm_add_sub") from the following logic: "PipelineProcessor:U_Processor|ALU:processor_ALU|Add0" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd Line: 33
+Info (12130): Elaborated megafunction instantiation "PipelineProcessor:U_Processor|ALU:processor_ALU|lpm_add_sub:Add0" File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd Line: 33
+Info (12133): Instantiated megafunction "PipelineProcessor:U_Processor|ALU:processor_ALU|lpm_add_sub:Add0" with the following parameter: File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd Line: 33
+    Info (12134): Parameter "LPM_WIDTH" = "16"
+    Info (12134): Parameter "LPM_DIRECTION" = "DEFAULT"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "ONE_INPUT_IS_CONSTANT" = "NO"
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_rvi.tdf
+    Info (12023): Found entity 1: add_sub_rvi File: C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/db/add_sub_rvi.tdf Line: 23
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 26 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 7667 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 6 input pins
+    Info (21059): Implemented 42 output pins
+    Info (21061): Implemented 7619 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 4838 megabytes
+    Info: Processing ended: Mon Dec 01 18:54:35 2025
+    Info: Elapsed time: 00:00:12
+    Info: Total CPU time (on all processors): 00:00:20
+
+

@@ -1,0 +1,54 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+LIBRARY work;
+
+ENTITY RegIDEX IS
+PORT (
+	IFDI_next_instruction	: IN STD_LOGIC_VECTOR (31 DOWNTO 0);
+	read_data_1					: IN STD_LOGIC_VECTOR (31 DOWNTO 0);
+	read_data_2					: IN STD_LOGIC_VECTOR (31 DOWNTO 0);
+	extension					: IN STD_LOGIC_VECTOR (31 DOWNTO 0);
+	inst20_16					: IN STD_LOGIC_VECTOR (4 DOWNTO 0);
+	inst15_11					: IN STD_LOGIC_VECTOR (4 DOWNTO 0);
+	
+	EXMEM_next_instruction	: OUT STD_LOGIC_VECTOR (31 DOWNTO 0);
+	EXMEM_read_data_1			: OUT STD_LOGIC_VECTOR (31 DOWNTO 0);
+	EXMEM_read_data_2			: OUT STD_LOGIC_VECTOR (31 DOWNTO 0);
+	EXMEM_extension			: OUT STD_LOGIC_VECTOR (31 DOWNTO 0);
+	EXMEM_inst20_16			: OUT STD_LOGIC_VECTOR (4 DOWNTO 0);
+	EXMEMinst15_11				: OUT STD_LOGIC_VECTOR (4 DOWNTO 0);
+	
+	reset, clock, enable		: IN STD_LOGIC
+);
+END RegIDEX;
+
+ARCHITECTURE Behavior OF RegIDEX IS
+
+BEGIN
+	
+	PROCESS (reset, clock)
+   BEGIN
+		IF reset = '1' THEN
+		
+			EXMEM_next_instruction		<= (OTHERS => '0');
+			EXMEM_read_data_1 			<= (OTHERS => '0');
+			EXMEM_read_data_2				<= (OTHERS => '0');
+			EXMEM_extension				<= (OTHERS => '0');
+			EXMEM_inst20_16				<= (OTHERS => '0');
+			EXMEMinst15_11					<= (OTHERS => '0');
+			
+		ELSIF rising_edge(clock) THEN
+		
+			IF enable = '1' THEN -- Libera a entrada de dados
+				
+				EXMEM_next_instruction	<= IFDI_next_instruction;
+				EXMEM_read_data_1			<= read_data_1;
+				EXMEM_read_data_2			<= read_data_2;
+				EXMEM_extension			<= extension;
+				EXMEM_inst20_16			<= inst20_16;
+				EXMEMinst15_11				<= inst15_11;
+				
+			END IF;
+		END IF;
+   END PROCESS;
+END Behavior;

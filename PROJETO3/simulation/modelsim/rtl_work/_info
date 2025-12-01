@@ -1,0 +1,755 @@
+m255
+K4
+z2
+!s11e vcom 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/simulation/modelsim
+Ealu
+Z1 w1764593490
+Z2 DPx4 work 11 fullpackage 0 22 NAkmS^0XCR;6UM<BdOL7F1
+Z3 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z4 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z5 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 4
+R0
+Z6 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd
+Z7 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd
+l0
+L6 1
+V[l=jzPf`M2dP?<?@[PmDg2
+!s100 `8O32CSdDK^PggOHX=5I:1
+Z8 OV;C;2020.1;71
+33
+Z9 !s110 1764626699
+!i10b 1
+Z10 !s108 1764626699.000000
+Z11 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd|
+Z12 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALU.vhd|
+!i113 1
+Z13 o-2008 -work work
+Z14 tExplicit 1 CvgOpt 0
+Alogicfunction
+R2
+R3
+R4
+R5
+DEx4 work 3 alu 0 22 [l=jzPf`M2dP?<?@[PmDg2
+!i122 4
+l18
+L16 39
+V^Xi[l>FezM0^<VdY9dJ^E2
+!s100 f[IDOWRelT>kz0RIinjC<2
+R8
+33
+R9
+!i10b 1
+R10
+R11
+R12
+!i113 1
+R13
+R14
+Ealucontrol
+Z15 w1763514736
+R2
+R3
+R4
+R5
+!i122 5
+R0
+Z16 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALUControl.vhd
+Z17 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALUControl.vhd
+l0
+L6 1
+VkBP2?0RSiOU_AEC4ioGJj0
+!s100 6A:SPN8nRZaLU4H0FNPOG0
+R8
+33
+R9
+!i10b 1
+R10
+Z18 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALUControl.vhd|
+Z19 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ALUControl.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R3
+R4
+R5
+DEx4 work 10 alucontrol 0 22 kBP2?0RSiOU_AEC4ioGJj0
+!i122 5
+l15
+L14 33
+VD8Az95=@=`R9XEU`S^O4b2
+!s100 AZ`8B_Ke@PQN6NE:HT<Jl1
+R8
+33
+R9
+!i10b 1
+R10
+R18
+R19
+!i113 1
+R13
+R14
+Eclockdivider
+Z20 w1764594135
+R3
+R4
+R5
+!i122 1
+R0
+Z21 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ClockDivider.vhd
+Z22 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ClockDivider.vhd
+l0
+L5 1
+VKPnW_Zib]5mK_bceSLgbf0
+!s100 AhORfU38^aN0OMohjoVU^2
+R8
+33
+R9
+!i10b 1
+R10
+Z23 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ClockDivider.vhd|
+Z24 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ClockDivider.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R3
+R4
+R5
+DEx4 work 12 clockdivider 0 22 KPnW_Zib]5mK_bceSLgbf0
+!i122 1
+l18
+L13 23
+V9m]lY>5?RY><zfXU<h@UC0
+!s100 U02iHbfA0nPGLQ2<R]::B0
+R8
+33
+R9
+!i10b 1
+R10
+R23
+R24
+!i113 1
+R13
+R14
+Econtrolunity
+Z25 w1763514779
+R2
+R4
+R5
+!i122 10
+R0
+Z26 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ControlUnity.vhd
+Z27 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ControlUnity.vhd
+l0
+L5 1
+V[F6lEz]GI=gWYKAd<Babe1
+!s100 bz<YSJ2VgTi>:R]mleECl3
+R8
+33
+R9
+!i10b 1
+R10
+Z28 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ControlUnity.vhd|
+Z29 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ControlUnity.vhd|
+!i113 1
+R13
+R14
+Alogicfunction
+R2
+R4
+R5
+DEx4 work 12 controlunity 0 22 [F6lEz]GI=gWYKAd<Babe1
+!i122 10
+l33
+L29 112
+V:7n;7;0SJem@AnmVlATW[1
+!s100 QTFE1]JXzWifNZ?6UQLdG2
+R8
+33
+R9
+!i10b 1
+R10
+R28
+R29
+!i113 1
+R13
+R14
+Edatamemory
+Z30 w1763514793
+R2
+R3
+R4
+R5
+!i122 14
+R0
+Z31 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd
+Z32 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd
+l0
+L6 1
+Vj_NiO7WJYTh]FEXie92?`3
+!s100 ;:Z6X_^LaHEcY]?:bh^IZ0
+R8
+33
+Z33 !s110 1764626700
+!i10b 1
+Z34 !s108 1764626700.000000
+Z35 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd|
+Z36 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/DataMemory.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R3
+R4
+R5
+DEx4 work 10 datamemory 0 22 j_NiO7WJYTh]FEXie92?`3
+!i122 14
+l28
+L18 35
+VO7VjS6SMcj3^KhF?z[gD12
+!s100 7kL>nJA`YJNe[KKz8`PKN1
+R8
+33
+R33
+!i10b 1
+R34
+R35
+R36
+!i113 1
+R13
+R14
+Eforwardunity
+Z37 w1763514797
+R2
+R3
+R4
+R5
+!i122 15
+R0
+Z38 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ForwardUnity.vhd
+Z39 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ForwardUnity.vhd
+l0
+L6 1
+V7jD<4cdTf_H?@?9?nX0F^0
+!s100 WTJ1D^[?^V[@c5U1=Y4D50
+R8
+33
+R33
+!i10b 1
+R34
+Z40 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ForwardUnity.vhd|
+Z41 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/ForwardUnity.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R3
+R4
+R5
+DEx4 work 12 forwardunity 0 22 7jD<4cdTf_H?@?9?nX0F^0
+!i122 15
+l24
+L22 46
+VgW;R:og:<aQ3AGbYgJPLK2
+!s100 ezH9jJzIhCRbkb8`a4A2M0
+R8
+33
+R33
+!i10b 1
+R34
+R40
+R41
+!i113 1
+R13
+R14
+Efpga_interface
+Z42 w1764625927
+R4
+R5
+!i122 3
+R0
+Z43 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd
+Z44 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd
+l0
+L4 1
+V=Pd2DPDSN4;6eVicYFU_[1
+!s100 3aSV;gcJTnoLAI1D;APG72
+R8
+33
+R9
+!i10b 1
+R10
+Z45 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd|
+Z46 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FPGA_Interface.vhd|
+!i113 1
+R13
+R14
+Astructure
+R4
+R5
+DEx4 work 14 fpga_interface 0 22 =Pd2DPDSN4;6eVicYFU_[1
+!i122 3
+l45
+L16 61
+V0XC?8ZUH8_`DkYOah7_JZ2
+!s100 B_Ad_IgSlOIeWZ5]Gi8dX1
+R8
+33
+R9
+!i10b 1
+R10
+R45
+R46
+!i113 1
+R13
+R14
+Pfullpackage
+R4
+R5
+!i122 0
+w1764625514
+R0
+8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FullPackage.vhd
+FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FullPackage.vhd
+l0
+L4 1
+VNAkmS^0XCR;6UM<BdOL7F1
+!s100 1oeZ2UQEehoH1mo`PWi5a2
+R8
+33
+!s110 1764626698
+!i10b 1
+!s108 1764626698.000000
+!s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FullPackage.vhd|
+!s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/FullPackage.vhd|
+!i113 1
+R13
+R14
+Einstructionmemory
+Z47 w1764625184
+R2
+R3
+R4
+R5
+!i122 12
+R0
+Z48 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/InstructionMemory.vhd
+Z49 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/InstructionMemory.vhd
+l0
+L6 1
+V_kVDB8zgXkDkf2WHBZTKQ1
+!s100 TSFCQzEHmV3EM`C<:9=`S2
+R8
+33
+R33
+!i10b 1
+R34
+Z50 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/InstructionMemory.vhd|
+Z51 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/InstructionMemory.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R3
+R4
+R5
+DEx4 work 17 instructionmemory 0 22 _kVDB8zgXkDkf2WHBZTKQ1
+!i122 12
+l52
+L13 44
+Va9__V^0QgmfcbAfcfGl^N2
+!s100 VQeR5?hYP1S?ihGf@eYC_3
+R8
+33
+R33
+!i10b 1
+R34
+R50
+R51
+!i113 1
+R13
+R14
+Emux2_1
+Z52 w1763514802
+R2
+R3
+R4
+R5
+!i122 16
+R0
+Z53 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1.vhd
+Z54 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1.vhd
+l0
+L6 1
+V7zdzFogCHNQVENkgdkV:G2
+!s100 7Ae]^jhU=F[_ZeV^[Y[I21
+R8
+33
+R33
+!i10b 1
+R34
+Z55 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1.vhd|
+Z56 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX2_1.vhd|
+!i113 1
+R13
+R14
+Alogicfunction
+R2
+R3
+R4
+R5
+DEx4 work 6 mux2_1 0 22 7zdzFogCHNQVENkgdkV:G2
+!i122 16
+l18
+L16 13
+Vl;0AIEPh]S6:n[zk7=0ON1
+!s100 gVNUn[nH_R3YAYX6o81HI3
+R8
+33
+R33
+!i10b 1
+R34
+R55
+R56
+!i113 1
+R13
+R14
+Emux4_1
+w1763514835
+R2
+R3
+R4
+R5
+!i122 17
+R0
+8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd
+FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd
+l0
+L6 1
+VTNmDHN5EAQnc7gbzB<Y9c3
+!s100 QAS^N@>IiIMM=JmY[l_n40
+R8
+33
+R33
+!i10b 1
+R34
+!s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd|
+!s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/MUX4_1.vhd|
+!i113 1
+R13
+R14
+Epc
+Z57 w1764591937
+R2
+R4
+R5
+!i122 13
+R0
+Z58 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PC.vhd
+Z59 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PC.vhd
+l0
+L5 1
+V2Dz`]4R8zB]^ZzAC6ElV81
+!s100 6ClZam<aK0`Ucl4M8J5Rd1
+R8
+33
+R33
+!i10b 1
+R34
+Z60 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PC.vhd|
+Z61 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/PC.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R4
+R5
+DEx4 work 2 pc 0 22 2Dz`]4R8zB]^ZzAC6ElV81
+!i122 13
+l16
+L14 20
+V;J;8C1>K0MJk=T_SoSbo80
+!s100 P0dH2DJGVHeo;kYP9B]Yc1
+R8
+33
+R33
+!i10b 1
+R34
+R60
+R61
+!i113 1
+R13
+R14
+Eregexmem
+Z62 w1764185696
+R2
+R4
+R5
+!i122 8
+R0
+Z63 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegEXMEM.vhd
+Z64 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegEXMEM.vhd
+l0
+L5 1
+VOE:AIMK3h2;6E<9kFg1eE2
+!s100 :Tm@[mRL=k_TiCD`jeTDb3
+R8
+33
+R9
+!i10b 1
+R10
+Z65 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegEXMEM.vhd|
+Z66 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegEXMEM.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R4
+R5
+DEx4 work 8 regexmem 0 22 OE:AIMK3h2;6E<9kFg1eE2
+!i122 8
+l48
+L47 41
+VzoIU7VTG:MghDNBhOf?UP2
+!s100 hVL=?D[JZaKL2EA7]Z96@0
+R8
+33
+R9
+!i10b 1
+R10
+R65
+R66
+!i113 1
+R13
+R14
+Eregidex
+Z67 w1764592224
+R2
+R4
+R5
+!i122 7
+R0
+Z68 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIDEX.vhd
+Z69 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIDEX.vhd
+l0
+L5 1
+VkcOg[SzzTjcaP16_[Z:9A1
+!s100 <geSWhT?O04fcnWem]OlW3
+R8
+33
+R9
+!i10b 1
+R10
+Z70 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIDEX.vhd|
+Z71 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIDEX.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R4
+R5
+DEx4 work 7 regidex 0 22 kcOg[SzzTjcaP16_[Z:9A1
+!i122 7
+l62
+L61 58
+Vf9J23;]jo71O07UCf>8Cm1
+!s100 hWbY69UlD=n:3OP9eLk5L1
+R8
+33
+R9
+!i10b 1
+R10
+R70
+R71
+!i113 1
+R13
+R14
+Eregifid
+Z72 w1764592182
+R2
+R4
+R5
+!i122 6
+R0
+Z73 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIFID.vhd
+Z74 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIFID.vhd
+l0
+L5 1
+Vb:O2`GC^k4_eS=KjG^`8G3
+!s100 z1zQ<Tbeb329bXDJo^i_;1
+R8
+33
+R9
+!i10b 1
+R10
+Z75 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIFID.vhd|
+Z76 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegIFID.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R4
+R5
+DEx4 work 7 regifid 0 22 b:O2`GC^k4_eS=KjG^`8G3
+!i122 6
+l17
+L15 22
+VV;d]^ET<S1oDSfZ;UGXg<1
+!s100 BH<>_hOMLn]>mXmlN4kP?1
+R8
+33
+R9
+!i10b 1
+R10
+R75
+R76
+!i113 1
+R13
+R14
+Eregisters
+Z77 w1764625476
+R2
+R3
+R4
+R5
+!i122 11
+R0
+Z78 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/Registers.vhd
+Z79 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/Registers.vhd
+l0
+L6 1
+VgIFhIAJ5mdmjdXA[hdBe[3
+!s100 Z;3e70BhLZ_5Kc;kCmR2o3
+R8
+33
+R33
+!i10b 1
+R10
+Z80 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/Registers.vhd|
+Z81 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/Registers.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R3
+R4
+R5
+DEx4 work 9 registers 0 22 gIFhIAJ5mdmjdXA[hdBe[3
+!i122 11
+l43
+L26 36
+VEBQ`]<JC09eamY[mRgGen3
+!s100 geZjCH^99HfHhAYD5O0361
+R8
+33
+R33
+!i10b 1
+R10
+R80
+R81
+!i113 1
+R13
+R14
+Eregmemwb
+Z82 w1764592192
+R2
+R4
+R5
+!i122 9
+R0
+Z83 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegMEMWB.vhd
+Z84 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegMEMWB.vhd
+l0
+L5 1
+V65K2[=7aGQe5F>_;D[Gdd0
+!s100 :IBKe4Z45n5eQLbSzC4Ul0
+R8
+33
+R9
+!i10b 1
+R10
+Z85 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegMEMWB.vhd|
+Z86 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/RegMEMWB.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R2
+R4
+R5
+DEx4 work 8 regmemwb 0 22 65K2[=7aGQe5F>_;D[Gdd0
+!i122 9
+l31
+L30 29
+VhJ@mFbmk2l6Hdo91Uz]^U3
+!s100 WHMPdR`Eo?i=mD38j>IE:0
+R8
+33
+R9
+!i10b 1
+R10
+R85
+R86
+!i113 1
+R13
+R14
+Esevensegdecoder
+Z87 w1764595908
+R4
+R5
+!i122 2
+R0
+Z88 8C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/SevenSegDecoder.vhd
+Z89 FC:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/SevenSegDecoder.vhd
+l0
+L4 1
+VZQ0WJ7O3:hfZJ1WifXWfP3
+!s100 6C9[J_Ja1DzX8Fg_V=zB=0
+R8
+33
+R9
+!i10b 1
+R10
+Z90 !s90 -reportprogress|300|-2008|-work|work|C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/SevenSegDecoder.vhd|
+Z91 !s107 C:/Users/Usuario/Desktop/FACULDADE/6_Semestre/Arquitetura_de_Computadores/PROJETO3/SevenSegDecoder.vhd|
+!i113 1
+R13
+R14
+Abehavior
+R4
+R5
+DEx4 work 15 sevensegdecoder 0 22 ZQ0WJ7O3:hfZJ1WifXWfP3
+!i122 2
+l12
+L11 27
+VA8ngmcTelad_ibMdHE6Ba2
+!s100 i1^bmob4c9[loDE5jHfe01
+R8
+33
+R9
+!i10b 1
+R10
+R90
+R91
+!i113 1
+R13
+R14

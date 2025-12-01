@@ -1,0 +1,38 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+USE ieee.numeric_std.all;
+LIBRARY work;
+
+ENTITY InstructionMemory IS
+PORT (
+	Address		: IN STD_LOGIC_VECTOR (3 DOWNTO 0);
+	Instruction : OUT STD_LOGIC_VECTOR (15 DOWNTO 0);
+);
+END InstructionMemory;
+
+ARCHITECTURE Behavior OF InstructionMemory IS
+
+	TYPE instruction_array IS
+		-- Array de instruções
+		ARRAY (0 TO 175) OF STD_LOGIC_VECTOR (15 DOWNTO 0);
+
+	CONSTANT rom_data : instruction_array := (
+		
+		0 => "0110011000100100", -- add $r3, $r1, $r2
+		1 => "0110100101111000", -- add $r4, $r11, $r12
+		2 => "1000011010000110", -- beq $r3, $r4, END[6]
+		3 => "0010110010100000", -- lw $r5, 0($r6)
+		4 => "0110101010101011", -- sub $r5, $r5, $r5
+		5 => "0100110010100000", -- sw $r5, 0($r6)
+		6 => "0010110010100100", -- END: lw $r5, 4($r6)
+		7 => "0110101010101011", -- sub $r5, $r5, $r5
+		8 => "0100110010100100", -- sw $r5, 4($r6)
+		9 => "1010000000001010", -- jmp EXIT
+		10 => "0000000000000000" -- nop
+	);
+	
+BEGIN
+	
+	Instruction <= rom_data(to_integer(unsigned(Address)));
+	
+END Behavior;

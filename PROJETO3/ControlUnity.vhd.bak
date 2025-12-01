@@ -1,0 +1,101 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+USE ieee.numeric_std.all;
+USE work.fullPackage.all;
+
+ENTITY ControlUnity IS
+PORT (
+	instruction	: IN STD_LOGIC_VECTOR (31 DOWNTO 0);
+	
+-- Armazenamento dos sinais de controle
+	-- WB	
+	RegWrite		: IN STD_LOGIC;
+	MemToReg		: IN STD_LOGIC;
+	
+	-- MEM
+	Branch		: IN STD_LOGIC;
+	MemRead		: IN STD_LOGIC;
+	MemWrite		: IN STD_LOGIC;
+	
+	-- EX
+	RegDst		: IN STD_LOGIC;
+	AluOp			: IN STD_LOGIC_VECTOR (1 DOWNTO 0);
+	ALUSrc		: IN STD_LOGIC;
+);
+END ControlUnity;
+
+ARCHITECTURE LogicFunction OF ControlUnity IS
+
+SIGNAL Opcode	: STD_LOGIC_VECTOR ( 5 DOWNTO 0);
+
+BEGIN
+
+	Opcode <= instruction (31 DOWNTO 26);
+	
+	PROCESS (clock, instruction)
+	BEGIN
+		
+		CASE Opcode IS
+			WHEN "000000" => -- Tipo R
+				-- Linhas de controle do estágio de escrita do resultado
+				RegWrite <= '1';
+				MemToReg <= '0';
+				
+				-- Linhas de controle do estágio de acesso à memória
+				Branch	<= '0';
+				MemRead	<= '0';
+				MemWrite	<= '0';
+				
+				-- Linhas de controle do estágio de execução/cálculo de endereço
+				RegDst	<= '1';
+				AluOp		<= "10";
+				AluSrc	<= '0';
+			
+			WHEN "100011" => -- lw
+				-- Linhas de controle do estágio de escrita do resultado
+				RegWrite <= '1';
+				MemToReg <= '1';
+				
+				-- Linhas de controle do estágio de acesso à memória
+				Branch	<= '0';
+				MemRead	<= '1';
+				MemWrite	<= '0';
+				
+				-- Linhas de controle do estágio de execução/cálculo de endereço
+				RegDst	<= '0';
+				AluOp		<= "00";
+				AluSrc	<= '1';
+		
+			WHEN "101011" => -- sw
+				-- Linhas de controle do estágio de escrita do resultado
+				RegWrite <= '0';
+--				MemToReg <= 'X';
+				
+				-- Linhas de controle do estágio de acesso à memória
+				Branch	<= '0';
+				MemRead	<= '0';
+				MemWrite	<= '1';
+				
+				-- Linhas de controle do estágio de execução/cálculo de endereço
+--				RegDst	<= 'X';
+				AluOp		<= "00";
+				AluSrc	<= '1';
+	
+			WHEN "000100" => -- beq
+				-- Linhas de controle do estágio de escrita do resultado
+				RegWrite <= '0';
+--				MemToReg <= 'X';
+				
+				-- Linhas de controle do estágio de acesso à memória
+				Branch	<= '1';
+				MemRead	<= '0';
+				MemWrite	<= '0';
+				
+				-- Linhas de controle do estágio de execução/cálculo de endereço
+--				RegDst	<= 'X';
+				AluOp		<= "01";
+				AluSrc	<= '0';	
+				
+		END CASE;
+	END PROCESS;
+END LogicFunction; 

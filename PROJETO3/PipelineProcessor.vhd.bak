@@ -1,0 +1,34 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+USE ieee.numeric_std.all;
+
+ENTITY PipelineProcessor IS
+PORT (
+	
+);
+END PipelineProcessor;
+
+ARCHITECTURE Behavior OF PipelineProcessor IS
+BEGIN
+
+	PROCESS (IDEX_MemRead, IDEX_rt, IFID_rs, IFID_rt)
+	BEGIN
+	
+		-- Se houver sinal de leitura da memória (lw) no estágio EX para quando
+		-- os registradores são iguais ativa a rotina de stall
+		IF (IDEX_MemRead = '1' AND
+			(IDEX_rt = IFID_rs OR IDEX_rt = IFID_rt) THEN
+				
+				PC_Write		<= '0';
+				IFID_Write	<= '0';
+				Stall			<= '1';
+				
+		ELSE
+		
+				PC_Write		<= '1';
+				IFID_Write	<= '1';
+				Stall			<= '0';
+				
+		END IF;
+	END PROCESS;
+END Behavior;		

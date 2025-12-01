@@ -1,0 +1,101 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'ClockDivider:U_ClockDiv|clk_state'
+Slack : -6.889
+TNS   : -19064.201
+
+Type  : Slow 1200mV 85C Model Setup 'CLOCK_50'
+Slack : -3.884
+TNS   : -49.728
+
+Type  : Slow 1200mV 85C Model Hold 'ClockDivider:U_ClockDiv|clk_state'
+Slack : 0.427
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'CLOCK_50'
+Slack : 0.641
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'ClockDivider:U_ClockDiv|clk_state'
+Slack : -2.227
+TNS   : -188.203
+
+Type  : Slow 1200mV 85C Model Removal 'ClockDivider:U_ClockDiv|clk_state'
+Slack : 1.636
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'CLOCK_50'
+Slack : -3.000
+TNS   : -36.410
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'ClockDivider:U_ClockDiv|clk_state'
+Slack : -1.285
+TNS   : -5544.775
+
+Type  : Slow 1200mV 0C Model Setup 'ClockDivider:U_ClockDiv|clk_state'
+Slack : -6.105
+TNS   : -17265.447
+
+Type  : Slow 1200mV 0C Model Setup 'CLOCK_50'
+Slack : -3.495
+TNS   : -42.354
+
+Type  : Slow 1200mV 0C Model Hold 'ClockDivider:U_ClockDiv|clk_state'
+Slack : 0.384
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'CLOCK_50'
+Slack : 0.586
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'ClockDivider:U_ClockDiv|clk_state'
+Slack : -1.917
+TNS   : -158.666
+
+Type  : Slow 1200mV 0C Model Removal 'ClockDivider:U_ClockDiv|clk_state'
+Slack : 1.489
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : -3.000
+TNS   : -36.410
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'ClockDivider:U_ClockDiv|clk_state'
+Slack : -1.285
+TNS   : -5544.775
+
+Type  : Fast 1200mV 0C Model Setup 'ClockDivider:U_ClockDiv|clk_state'
+Slack : -3.050
+TNS   : -7703.808
+
+Type  : Fast 1200mV 0C Model Setup 'CLOCK_50'
+Slack : -1.512
+TNS   : -11.914
+
+Type  : Fast 1200mV 0C Model Hold 'ClockDivider:U_ClockDiv|clk_state'
+Slack : 0.191
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'CLOCK_50'
+Slack : 0.292
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'ClockDivider:U_ClockDiv|clk_state'
+Slack : -0.670
+TNS   : -42.453
+
+Type  : Fast 1200mV 0C Model Removal 'ClockDivider:U_ClockDiv|clk_state'
+Slack : 0.770
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'CLOCK_50'
+Slack : -3.000
+TNS   : -30.586
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'ClockDivider:U_ClockDiv|clk_state'
+Slack : -1.000
+TNS   : -4315.000
+
+------------------------------------------------------------

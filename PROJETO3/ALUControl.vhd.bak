@@ -1,0 +1,66 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+USE ieee.numeric_std.all;
+USE work.fullPackage.all;
+
+ENTITY ALUControl IS
+PORT (
+	ALUOp				: IN STD_LOGIC_VECTOR (1 DOWNTO 0);
+	funct				: IN STD_LOGIC_VECTOR (5 DOWNTO 0);
+	ALUControlOUT	: OUT STD_LOGIC_VECTOR (3 DOWNTO 0)
+);
+END ALUControl;
+
+ARCHITECTURE Behavior OF ALUControl IS
+BEGIN
+	PROCESS(ALUOp, funct)
+	BEGIN
+	
+		CASE ALUOp IS
+			WHEN "00" => -- Opcode da instrução (LW/SW)
+			
+				ALUControlOUT <= "0010";
+			
+			WHEN "01" => -- Opcode da instrução (Desvio igual)
+				
+				ALUControlOUT <= "0110";
+				
+			WHEN "10" => -- Tipo R
+				
+				IF funct = "100000" THEN -- add
+					
+					ALUControlOUT <= "0010";
+					
+				ELSIF funct = "100010" THEN -- sub
+				
+					ALUControlOUT <= "0110";
+					
+				ELSIF funct = "100100" THEN -- and
+				
+					ALUControlOUT <= "0000";
+					
+				ELSIF funct = "100101" THEN -- or
+				
+					ALUControlOUT <= "0001";
+					
+				ELSIF funct = "101010" THEN -- slt
+				
+					ALUControlOUT <= "0111";
+					
+				ELSE
+					
+					ALUControl <= "1111";
+					
+				END IF;
+				
+			WHEN OTHERS =>
+			
+				ALUControlOUT <= "1111"; -- Não corresponde a nenhuma operação da ALU
+				
+		END CASE;
+	END PROCESS;
+END Behavior;
+	
+				
+				
+			

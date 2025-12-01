@@ -1,0 +1,86 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+LIBRARY work;
+
+ENTITY RegEXMEM IS
+PORT (
+-- Entradas do registrador de pipeline
+	EX_jump					: IN STD_LOGIC_VECTOR (31 DOWNTO 0);
+	EX_Zero					: IN STD_LOGIC;
+	EX_ALU_result			: IN STD_LOGIC_VECTOR (31 DOWNTO 0);
+	EX_read_data_2			: IN STD_LOGIC_VECTOR (31 DOWNTO 0);
+	EX_Src_RegDst			: IN STD_LOGIC_VECTOR (4 DOWNTO 0);
+	
+-- Armazenamento dos sinais de controle
+	-- WB	
+	EX_RegWrite				: IN STD_LOGIC;
+	EX_MemToReg				: IN STD_LOGIC;
+	
+	-- MEM
+	EX_Branch				: IN STD_LOGIC;
+	EX_MemRead				: IN STD_LOGIC;
+	EX_MemWrite				: IN STD_LOGIC;
+	
+	
+	-- WB	
+	MEM_RegWrite			: OUT STD_LOGIC;
+	MEM_MemToReg			: OUT STD_LOGIC;
+	
+	-- MEM
+	MEM_Branch				: OUT STD_LOGIC;
+	MEM_MemRead				: OUT STD_LOGIC;
+	MEM_MemWrite			: OUT STD_LOGIC;
+	
+	
+-- Saídas do registrador de pipeline
+	MEM_jump					: OUT STD_LOGIC_VECTOR (31 DOWNTO 0);
+	MEM_Zero					: OUT STD_LOGIC;
+	MEM_ALU_result			: OUT STD_LOGIC_VECTOR (31 DOWNTO 0);
+	MEM_read_data_2		: OUT STD_LOGIC_VECTOR (31 DOWNTO 0);
+	MEM_Src_RegDst			: OUT STD_LOGIC_VECTOR (4 DOWNTO 0);
+	
+	reset, clock, enable	: IN STD_LOGIC
+);
+END RegEXMEM;
+
+ARCHITECTURE Behavior OF RegEXMEM IS
+BEGIN
+	
+	PROCESS (reset, clock)
+   BEGIN
+		IF reset = '1' THEN
+			
+			MEM_jump				<= (OTHERS => '0');
+			MEM_Zero 			<= (OTHERS => '0');
+			MEM_ALU_result		<= (OTHERS => '0');
+			MEM_read_data_2	<= (OTHERS => '0');
+			MEM_Src_RegDst		<= (OTHERS => '0');
+			
+			MEM_RegWrite		<= '0';
+			MEM_MemToReg		<= '0';
+			
+			MEM_Branch			<= '0';
+			MEM_MemRead			<= '0';
+			MEM_MemWrite		<= '0';			
+			
+		ELSIF rising_edge(clock) THEN
+		
+			IF enable = '1' THEN -- Libera a entrada de dados
+				
+				MEM_jump				<= EX_jump;
+				MEM_Zero				<= EX_Zero;
+				MEM_ALU_result		<= EX_ALU_result;
+				MEM_read_data_2	<= EX_read_data_2;
+				MEM_Src_RegDst		<= EX_Src_RegDst;
+				
+				MEM_RegWrite		<= EX_RegWrite;
+				MEM_MemToReg		<= EX_MemToReg;				
+				
+				MEM_Branch			<= EX_Branch;
+				MEM_MemRead			<= EX_MemRead;
+				MEM_MemWrite		<= EX_MemWrite;
+				
+			END IF;
+		END IF;
+   END PROCESS;
+END Behavior;

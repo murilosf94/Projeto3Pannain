@@ -1,0 +1,32 @@
+LIBRARY ieee;
+USE ieee.std_logic_1164.all;
+LIBRARY work;
+
+ENTITY DataMemory IS
+PORT (
+	
+);
+END DataMemory;
+
+ARCHITECTURE Behavior OF DataMemory IS
+
+BEGIN
+	
+	PROCESS (reset, clock)
+   BEGIN
+		IF reset = '1' THEN
+		
+			IF_instruction 		<= (OTHERS => '0');
+			IF_pc_add_4				<= (OTHERS => '0');
+			
+		ELSIF rising_edge(clock) THEN
+		
+			IF enable = '1' THEN -- Libera a entrada de dados
+				
+				IF_instruction	<= instruction;
+				IF_pc_add_4		<= pc_add_4;
+				
+			END IF;
+		END IF;
+   END PROCESS;
+END Behavior;
