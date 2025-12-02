@@ -85,8 +85,8 @@ SIGNAL bar_final_next_pc : STD_LOGIC_VECTOR(15 DOWNTO 0);
 
 -- Sinais internos para Registradores (Correção de Typos)
 --SIGNAL bar_read_reg_1		: STD_LOGIC_VECTOR (3 DOWNTO 0);
---SIGNAL bar_read_reg_2		: STD_LOGIC_VECTOR (3 DOWNTO 0); -- (CORRIGIDO: Underscore adicionado)
---SIGNAL bar_write_reg		: STD_LOGIC_VECTOR (3 DOWNTO 0); -- (CORRIGIDO: Ponto e vírgula)
+--SIGNAL bar_read_reg_2		: STD_LOGIC_VECTOR (3 DOWNTO 0); 
+--SIGNAL bar_write_reg		: STD_LOGIC_VECTOR (3 DOWNTO 0); 
 --SIGNAL bar_write_data		: STD_LOGIC_VECTOR (15 DOWNTO 0);
 
 
@@ -108,7 +108,7 @@ SIGNAL bar_EX_MemWrite		: STD_LOGIC;
 SIGNAL bar_EX_RegDst		: STD_LOGIC;
 SIGNAL bar_EX_AluOp			: STD_LOGIC_VECTOR (1 DOWNTO 0);
 SIGNAL bar_EX_ALUSrc		: STD_LOGIC;
-SIGNAL bar_EX_Jump			: STD_LOGIC; -- (CORRIGIDO: Ponto e vírgula adicionado)
+SIGNAL bar_EX_Jump			: STD_LOGIC;
 
 
 -- ============================================================ --

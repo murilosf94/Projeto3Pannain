@@ -39,7 +39,7 @@ BEGIN
 				
 				Result   <= std_logic_vector(v_Result);
 				
-				-- 3. Verifica se a VARIÁVEL é zero (agora funciona corretamente)
+				-- 3. Verifica se a VARIÁVEL é zero 
 				IF v_Result = 0 THEN
 					Zero <= '1';
 				ELSE

@@ -32,8 +32,8 @@ ARCHITECTURE Structure OF FPGA_Interface IS
     PORT (
 		  clock              : IN STD_LOGIC;
         reset              : IN STD_LOGIC;
-        debug_Reg_Selector : IN  STD_LOGIC_VECTOR(3 DOWNTO 0); -- NOVO
-        debug_Reg_Value    : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);-- NOVO
+        debug_Reg_Selector : IN  STD_LOGIC_VECTOR(3 DOWNTO 0); 
+        debug_Reg_Value    : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
         debug_PC           : OUT STD_LOGIC_VECTOR(15 DOWNTO 0)
 	 );
     END COMPONENT;
